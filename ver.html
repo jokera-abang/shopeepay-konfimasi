@@ -5,173 +5,228 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi ShopeePay</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            background-color: #f5f5f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
+html {
+    width: 100%;
+    min-height: 100%;
+}
 
-        .modal {
-            background: white;
-            width: 100%;
-            max-width: 400px;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
+body {
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
 
-        /* Header */
-        .header {
-            padding: 15px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
 
-        .header h2 {
-            font-size: 18px;
-            font-weight: bold;
-        }
+/* Header */
+.header {
+    padding: clamp(12px, 4vw, 15px);
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .close-btn {
-            position: absolute;
-            right: 15px;
-            cursor: pointer;
-            color: #888;
-            display: flex;
-        }
+.header h2 {
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: bold;
+}
 
-        /* Content */
-        .content {
-            padding: 20px;
-            text-align: center;
-            flex-grow: 1;
-        }
+.close-btn {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #888;
+    display: flex;
+}
 
-        .instruction {
-            font-size: 14px;
-            color: #555;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
+/* Content */
+.content {
+    padding: clamp(14px, 5vw, 20px);
+    text-align: center;
+    flex-grow: 1;
+}
 
-        .phone-container {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: bold;
-            margin-top: 5px;
-        }
+.instruction {
+    font-size: clamp(13px, 3.5vw, 14px);
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
 
-        .whatsapp-icon {
-            width: 18px;
-            height: 18px;
-        }
+.phone-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-top: 5px;
+}
 
-        /* OTP Inputs */
-        .otp-container {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
+.whatsapp-icon {
+    width: 18px;
+    height: 18px;
+}
 
-        .otp-input {
-            width: 45px;
-            height: 45px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            text-align: center;
-            font-size: 20px;
-            background: #f9f9f9;
-            pointer-events: none;
-        }
+/* OTP Display Demo */
+.otp-container {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(4px, 2vw, 8px);
+    margin-bottom: 20px;
+}
 
-        .otp-input.active {
-            border-color: #ee4d2d;
-            background: white;
-            box-shadow: 0 0 5px rgba(238, 77, 45, 0.2);
-        }
+.otp-input {
+    width: min(12vw, 45px);
+    height: clamp(38px, 11vw, 45px);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 20px;
+    background: #f9f9f9;
+    pointer-events: none;
+}
 
-        .resend-container {
-            text-align: right;
-        }
+.otp-input.active {
+    border-color: #ee4d2d;
+    background: white;
+    box-shadow: 0 0 5px rgba(238, 77, 45, 0.2);
+}
 
-        .resend-btn {
-            color: #ee4d2d;
-            background: none;
-            border: 1px solid #ee4d2d;
-            padding: 5px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
+/* Resend */
+.resend-container {
+    text-align: right;
+}
 
-        .resend-btn:disabled {
-            color: #ccc;
-            border-color: #eee;
-            cursor: not-allowed;
-        }
+.resend-btn {
+    color: #ee4d2d;
+    background: none;
+    border: 1px solid #ee4d2d;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
 
-        /* Keyboard */
-        .keyboard {
-            background: #d1d4d9;
-            padding: 10px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
+.resend-btn:disabled {
+    color: #ccc;
+    border-color: #eee;
+    cursor: not-allowed;
+}
 
-        .key {
-            background: white;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 22px;
-            font-weight: 500;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-            cursor: pointer;
-            user-select: none;
-            height: 55px;
-        }
+/* Keyboard Demo */
+.keyboard {
+    background: #d1d4d9;
+    padding: clamp(8px, 3vw, 12px);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(5px, 2vw, 8px);
+}
 
-        .key:active {
-            background: #e2e2e2;
-        }
+.key {
+    background: white;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 500;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    cursor: pointer;
+    user-select: none;
+    height: clamp(45px, 14vw, 55px);
+}
 
-        .key.empty {
-            background: transparent;
-            box-shadow: none;
-            cursor: default;
-        }
+.key:active {
+    background: #e2e2e2;
+}
 
-        .footer-text {
-            grid-column: span 3;
-            text-align: center;
-            font-size: 11px;
-            color: #777;
-            padding: 10px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-        }
+.key.empty {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+}
+
+.footer-text {
+    grid-column: span 3;
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+/* HP Kecil */
+@media (max-width: 360px) {
+    .content {
+        padding: 14px;
+    }
+
+    .otp-input {
+        width: 38px;
+        height: 40px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    body {
+        align-items: center;
+    }
+
+    .modal {
+        min-height: min(800px, 95dvh);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+}
+
+/* Laptop dan Desktop */
+@media (min-width: 1024px) {
+    .modal {
+        max-width: 400px;
+    }
+}
+
+/* Layar Pendek */
+@media (max-height: 600px) {
+    body {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .modal {
+        min-height: 100dvh;
+    }
+}
     </style>
 </head>
 <body>
